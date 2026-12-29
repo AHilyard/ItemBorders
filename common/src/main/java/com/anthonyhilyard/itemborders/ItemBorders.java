@@ -28,18 +28,18 @@ public class ItemBorders
 
 	public static void renderBorder(GuiGraphicsExtractor graphics, Slot slot)
 	{
-		render(graphics, slot.getItem(), slot.x, slot.y);
+		renderSlotBorder(graphics, slot.getItem(), slot.x, slot.y);
 	}
 
 	public static void renderBorder(GuiGraphicsExtractor graphics, ItemStack item, int x, int y)
 	{
 		if (ItemBordersConfig.getInstance().hotBar.get())
 		{
-			render(graphics, item, x, y);
+			renderSlotBorder(graphics, item, x, y);
 		}
 	}
 
-	private static void render(GuiGraphicsExtractor graphics, ItemStack item, int x, int y)
+	public static void renderSlotBorder(GuiGraphicsExtractor graphics, ItemStack item, int x, int y)
 	{
 		if (item.isEmpty())
 		{

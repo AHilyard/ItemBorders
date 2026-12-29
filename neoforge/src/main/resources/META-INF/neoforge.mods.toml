@@ -22,7 +22,7 @@ description="Adds colored borders around items to indicate rarity."
 [[dependencies.itemborders]]
 	modId="minecraft"
 	type="required"
-	versionRange="[26.3,)"
+	versionRange="[26.4.1,)"
 	ordering="NONE"
 	side="BOTH"
 
@@ -49,6 +49,3 @@ description="Adds colored borders around items to indicate rarity."
 
 [[mixins]]
 	config="itemborders.mixins.json"
-
-[[mixins]]
-	config="itemborders.neoforge.mixins.json"

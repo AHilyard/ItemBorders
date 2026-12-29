@@ -53,7 +53,7 @@ shadowJar {
 
 	manifest {
 		attributes(
-				'MixinConfigs': 'itemborders.mixins.json,itemborders.forge.mixins.json'
+				'MixinConfigs': 'itemborders.mixins.json'
 		)
 	}
 
