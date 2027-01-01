@@ -15,34 +15,34 @@ description="Adds colored borders around items to indicate rarity."
 [[dependencies.itemborders]]
 	modId="forge"
 	mandatory=true
-	versionRange="[66,)"
+	versionRange="[67,)"
 	ordering="NONE"
 	side="BOTH"
 
 [[dependencies.itemborders]]
 	modId="minecraft"
 	mandatory=true
-	versionRange="[26.3,)"
+	versionRange="[26.4,)"
 	ordering="NONE"
 	side="BOTH"
 
 [[dependencies.itemborders]]
 	modId="iceberg"
 	mandatory=true
-	versionRange="[1.4.3,)"
+	versionRange="[1.4.4,)"
 	ordering="AFTER"
 	side="BOTH"
 
 [[dependencies.itemborders]]
 	modId="prism"
 	mandatory=true
-	versionRange="[1.1.2,)"
+	versionRange="[1.1.4,)"
 	ordering="AFTER"
 	side="BOTH"
 
 [[dependencies.itemborders]]
 	modId="legendarytooltips"
 	mandatory=false
-	versionRange="[1.6.3,)"
+	versionRange="[1.6.4,)"
 	ordering="NONE"
 	side="BOTH"

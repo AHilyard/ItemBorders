@@ -3,7 +3,7 @@
 	"package": "com.anthonyhilyard.itemborders.neoforge.mixin",
 	"compatibilityLevel": "JAVA_17",
 	"client": [
-		"AbstractContainerScreenMixin"
+		"SlotWidgetMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

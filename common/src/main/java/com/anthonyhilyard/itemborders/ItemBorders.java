@@ -3,8 +3,8 @@ package com.anthonyhilyard.itemborders;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.network.chat.TextColor;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.function.Supplier;
@@ -26,9 +26,10 @@ public class ItemBorders
 		ItemBordersConfig.register(ItemBordersConfig.class, MODID);
 	}
 
-	public static void renderBorder(GuiGraphicsExtractor graphics, Slot slot)
+	public static void renderBorder(GuiGraphicsExtractor graphics, SlotWidget widget)
 	{
-		render(graphics, slot.getItem(), slot.x, slot.y);
+		// The widget includes the 1 pixel slot border.
+		render(graphics, widget.slot().getItem(), widget.getX() + 1, widget.getY() + 1);
 	}
 
 	public static void renderBorder(GuiGraphicsExtractor graphics, ItemStack item, int x, int y)

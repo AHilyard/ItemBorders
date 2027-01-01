@@ -10,36 +10,32 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.At.Shift;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.world.inventory.Slot;
-import net.minecraft.network.chat.Component;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 
-@Mixin(AbstractContainerScreen.class)
-public class AbstractContainerScreenMixin extends Screen
+@Mixin(SlotWidget.class)
+public class SlotWidgetMixin
 {
-	protected AbstractContainerScreenMixin(Component titleIn) { super(titleIn); }
-
 	// Renders under the item.
-	@Inject(method = "extractSlot", at = @At("HEAD"))
-	public void renderSlotBackground(GuiGraphicsExtractor graphics, Slot slot, int i, int j, CallbackInfo ci)
+	@Inject(method = "extractWidgetRenderState", at = @At(value = "INVOKE",
+			target = "Lnet/minecraft/client/gui/components/inventory/SlotWidget;extractSlotHighlight(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/resources/Identifier;)V", ordinal = 0, shift = Shift.AFTER))
+	public void renderSlotBackground(GuiGraphicsExtractor graphics, CallbackInfo ci)
 	{
 		if (!ItemBordersConfig.getInstance().overItems.get())
 		{
-			ItemBorders.renderBorder(graphics, slot);
+			ItemBorders.renderBorder(graphics, (SlotWidget)(Object)this);
 			graphics.nextStratum();
 		}
 	}
 
 	// Renders over the item.
-	@Inject(method = "extractSlot", at = @At(value = "INVOKE",
+	@Inject(method = "extractWidgetRenderState", at = @At(value = "INVOKE",
 			target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;itemDecorations(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;IILjava/lang/String;)V", shift = Shift.AFTER))
-	public void renderSlotForeground(GuiGraphicsExtractor graphics, Slot slot, int i, int j, CallbackInfo ci)
+	public void renderSlotForeground(GuiGraphicsExtractor graphics, CallbackInfo ci)
 	{
 		if (ItemBordersConfig.getInstance().overItems.get())
 		{
 			graphics.nextStratum();
-			ItemBorders.renderBorder(graphics, slot);
+			ItemBorders.renderBorder(graphics, (SlotWidget)(Object)this);
 		}
 	}
 }
