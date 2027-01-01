@@ -32,13 +32,13 @@
 	"depends": {
 		"fabricloader": ">=0.16.0",
 		"fabric-api": "*",
-		"minecraft": ">=26.3",
+		"minecraft": ">=26.4",
 		"java": ">=25",
-		"iceberg": ">=1.4.3",
-		"prism": ">=1.1.2"
+		"iceberg": ">=1.4.4",
+		"prism": ">=1.1.4"
 	},
 	"suggests": {
-		"legendarytooltips": ">=1.5.3"
+		"legendarytooltips": ">=1.5.4"
 	},
 	"custom": {
 		"modupdater": {
